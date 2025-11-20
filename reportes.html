@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="dashboard.html">
+            <img src="img/logo_ferro.png" alt="Logo" width="40" height="40" class="me-2">
+            <span>Ferro Construnorte</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="registrar.html">Registro</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="inventario.html">Inventario</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="reportes.html">Reportes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-warning" href="index.html">Cerrar sesión</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    
+<h3 class="text-primary mb-4">📊 Reportes de Inventario</h3>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Ingreso Total</h5>
+                <p class="card-text fs-4">2,350 kg</p>
+                <p class="card-text"><small>Del 1 al 30 de junio</small></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Stock Actual</h5>
+                <p class="card-text fs-4">1,120 kg</p>
+                <p class="card-text"><small>Actualizado al 6 de julio</small></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Salidas del mes</h5>
+                <p class="card-text fs-4">1,230 kg</p>
+                <p class="card-text"><small>Últimos 30 días</small></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h5 class="text-secondary mt-4 mb-2">Historial reciente</h5>
+<table class="table table-striped table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>Fecha</th>
+            <th>Tipo de Chatarra</th>
+            <th>Movimiento</th>
+            <th>Cantidad (kg)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>2025-07-05</td>
+            <td>Aluminio</td>
+            <td>Ingreso</td>
+            <td>350</td>
+        </tr>
+        <tr>
+            <td>2025-07-03</td>
+            <td>Cobre</td>
+            <td>Salida</td>
+            <td>200</td>
+        </tr>
+        <tr>
+            <td>2025-06-30</td>
+            <td>Hierro</td>
+            <td>Ingreso</td>
+            <td>500</td>
+        </tr>
+    </tbody>
+</table>
+
+<h5 class="text-secondary mt-5">Resumen por Tipo (Gráfico)</h5>
+<canvas id="graficoChatarra" height="100"></canvas>
+
+<script>
+    const ctx = document.getElementById('graficoChatarra').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Hierro', 'Cobre', 'Aluminio', 'Acero'],
+            datasets: [{
+                label: 'Cantidad (kg)',
+                data: [850, 600, 400, 300],
+                backgroundColor: ['#00BFFF', '#66CC00', '#FFA500', '#6C757D']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                title: { display: true, text: 'Volumen por Tipo de Chatarra' }
+            }
+        }
+    });
+</script>
+
+</div>
+</body>
+</html>
